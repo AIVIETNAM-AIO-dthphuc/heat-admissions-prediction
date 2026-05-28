@@ -6,6 +6,9 @@ from src.config import DATA_FILE, METRIC_DIR, MODEL_DIR, TARGET_COLUMN
 from src.preprocessing import run_pipeline
 
 
+EXCLUDED_MODELS = {"gradient_boosting"}
+
+
 st.set_page_config(
     page_title="Heat Admissions Prediction",
     page_icon="H",
@@ -24,14 +27,19 @@ def load_model(model_name: str):
 
 
 def get_available_models() -> list[str]:
-    return sorted(path.stem for path in MODEL_DIR.glob("*.joblib"))
+    return sorted(
+        path.stem for path in MODEL_DIR.glob("*.joblib")
+        if path.stem not in EXCLUDED_MODELS
+    )
 
 
 def load_metric_table() -> pd.DataFrame | None:
     metrics_file = METRIC_DIR / "model_comparison.csv"
     if not metrics_file.exists():
         return None
-    return pd.read_csv(metrics_file).sort_values("rmse").reset_index(drop=True)
+    metrics = pd.read_csv(metrics_file)
+    metrics = metrics[~metrics["model"].isin(EXCLUDED_MODELS)]
+    return metrics.sort_values("rmse").reset_index(drop=True)
 
 
 def get_default_model_name(models: list[str]) -> str | None:
