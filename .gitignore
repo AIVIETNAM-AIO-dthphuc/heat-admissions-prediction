@@ -1,0 +1,27 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Environment variables / secrets
+.env
+.streamlit/secrets.toml
+
+# IDE / OS files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Large/generated model files
+outputs/models/*.joblib
+
+# Optional: processed/generated data
+data/processed/
