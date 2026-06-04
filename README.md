@@ -7,7 +7,6 @@ Repo nay gom pipeline train/evaluate 3 model va 2 ung dung Streamlit:
 
 - `app.py`: demo du doan tung sample.
 - `model_comparison_app.py`: dashboard visualize so sanh cac model.
-- `error_analysis_app.py`: dashboard phan tich loi cua XGBoost.
 
 ## Cau truc thu muc
 
@@ -24,7 +23,6 @@ code/
 |-- src/
 |-- app.py
 |-- model_comparison_app.py
-|-- error_analysis_app.py
 |-- main.py
 |-- requirements.txt
 `-- README.md
@@ -40,11 +38,7 @@ data/raw/global_climate_health_impact_tracker_2015_2025.csv
 
 ## Cai dat moi truong
 
-Mo PowerShell tai thu muc root cua project, vi du:
-
-```powershell
-cd "E:\CS114 - Project\code"
-```
+Mo PowerShell tai thu muc root cua project.
 
 Tao virtual environment:
 
@@ -55,13 +49,6 @@ python -m venv .venv
 Kich hoat virtual environment:
 
 ```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-Neu PowerShell bao loi chan script, chay lenh sau roi kich hoat lai:
-
-```powershell
-Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 .\.venv\Scripts\Activate.ps1
 ```
 
@@ -107,12 +94,6 @@ Dashboard visualize so sanh model:
 streamlit run model_comparison_app.py
 ```
 
-Dashboard Error Analysis cho XGBoost:
-
-```powershell
-streamlit run error_analysis_app.py
-```
-
 ## Cac lenh chay nhanh
 
 Lan dau cai project:
@@ -136,12 +117,6 @@ Chay dashboard so sanh model:
 
 ```powershell
 streamlit run model_comparison_app.py
-```
-
-Chay dashboard phan tich loi XGBoost:
-
-```powershell
-streamlit run error_analysis_app.py
 ```
 
 ## Thoat va xoa virtual environment
